@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clipper-agent"
+version = "0.1.0"
+description = "Local-first short-form clipping and production tool"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "pydantic>=2",
+  "pydantic-settings",
+  "pypdf==7.1.0",
+  "sqlalchemy>=2",
+  "alembic",
+  "pyyaml",
+  "psutil",
+  "numpy",
+  # Week 0 measured and approved (docs/decisions/0001-week0-settings.md)
+  "faster-whisper==1.2.1",
+  "ctranslate2==4.9.1",
+  "nvidia-cublas-cu12==12.9.2.10",
+  "nvidia-cudnn-cu12==9.28.1.4",
+  # Face-aware crop (Week 0: 98-100% face hit rate on close shots, ~16-26x realtime at 640 px)
+  "mediapipe==1.2.3",
+  "opencv-python-headless",
+  # Pasted video links (YouTube and ~1,800 other sites). Unlicense. One user-supplied URL at a time, never crawling.
+  "yt-dlp==2026.11.23",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx"]
+
+[tool.setuptools.packages.find]
+include = ["app*", "engines*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "gpu: needs CUDA and a Whisper model download",
+  "media: needs FFmpeg and sample footage",
+]

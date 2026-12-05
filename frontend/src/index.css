@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Reze design tokens: dark frosted glass over a warm near-black, one subtle burgundy accent, muted green for "good".
+   Surfaces are translucent so the burgundy glow behind them shows through the blur (glass, not flat cards). */
+@theme {
+  --color-bg: #0b0608;
+  --color-panel: rgba(34, 18, 25, 0.55);
+  --color-raised: rgba(255, 236, 242, 0.055);
+  --color-hover: rgba(255, 236, 242, 0.095);
+  --color-line: rgba(255, 228, 236, 0.10);
+  --color-line-strong: rgba(255, 228, 236, 0.22);
+  --color-fg: #f8eef1;
+  --color-muted: #cdb8c0;
+  --color-faint: #9c838c;
+  --color-accent: #c24a6c;
+  --color-accent-fg: #fff6f8;
+  --color-ok: #8fcf9e;
+  --color-warn: #e0ae52;
+  --color-bad: #ef6b6b;
+  --color-info: #7fb2de;
+  --font-sans: Inter, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 700px at 8% -12%, rgba(128, 18, 48, 0.42), transparent 62%),
+    radial-gradient(900px 620px at 100% 6%, rgba(96, 14, 38, 0.32), transparent 60%),
+    radial-gradient(900px 760px at 55% 115%, rgba(78, 10, 30, 0.38), transparent 62%),
+    var(--color-bg);
+  background-attachment: fixed;
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+/* Subtle burgundy glow, used sparingly (mascot card, primary focus). */
+@utility glow { box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent),
+                            0 8px 28px -10px color-mix(in srgb, var(--color-accent) 45%, transparent); }
+
+/* Frosted glass: blur what is behind, a faint top highlight, a soft drop shadow. */
+.editorial-panel, .glass {
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.glass {
+  background: linear-gradient(180deg, rgba(255, 240, 245, 0.075), rgba(255, 240, 245, 0.025)), var(--color-panel);
+  border: 1px solid var(--color-line);
+}
+button, a, input, textarea, select, summary { transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Restrained motion; respects reduced-motion settings. */
+@keyframes fade-in { from { opacity: 0; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+.animate-in { animation: fade-in 120ms ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .animate-in { animation: none; }
+}

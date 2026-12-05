@@ -1,0 +1,32 @@
+# Heuristic moment scoring (Week 1). Data, not code: changing this file changes new results only;
+# each candidate stores the content hash of the profile it was scored with.
+name: default
+version: 1
+
+targets:
+  # From docs/editing-style-research.md: two winning lengths.
+  punchline: {min_s: 8, ideal_s: 15, max_s: 25, max_candidates: 6}
+  segment:   {min_s: 40, ideal_s: 75, max_s: 120, max_candidates: 4}
+
+sentence_gap_s: 0.7        # a pause this long ends a sentence even without punctuation
+dead_air_s: 1.5            # internal gaps longer than this count against a window
+max_overlap: 0.3           # two picks may share at most this fraction of the shorter one
+min_words_total: 40        # below this the source has "not enough speech evidence"
+end_pad_s: 0.25            # keep the last syllable
+
+weights:                   # each feature is 0..1; score_total = 100 * weighted mean
+  hook: 0.22
+  completeness: 0.18
+  payoff: 0.14
+  qa_pair: 0.10
+  density: 0.10
+  specificity: 0.08
+  no_dead_air: 0.08
+  duration_fit: 0.06
+  campaign: 0.04
+
+strong_words: [never, always, nobody, everyone, everybody, biggest, worst, best, secret, truth, mistake,
+               stop, wrong, actually, literally, insane, crazy, honestly, million, billion, money, free,
+               hate, love, problem, why, how, best, first, only, real, nobody, guarantee]
+weak_openers: [and, but, so, because, which, or, also, then, like, um, uh, yeah, right, okay, ok, well, anyway]
+context_openers: [this, that, it, he, she, they, them, those, these, there]

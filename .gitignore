@@ -1,0 +1,36 @@
+# Never commit media, databases, analytics or secrets (CLAUDE.md engineering rules)
+data/
+*.db
+*.db-wal
+*.db-shm
+.env
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.m4a
+*.mp3
+*.csv
+!backend/tests/fixtures/**/*.csv
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Local config
+config/settings.yaml
+
+# Personal mascot art (see assets/mascot/README.md); generated icon
+assets/mascot/custom/
+scripts/clipper.ico
+scripts/reze.ico
