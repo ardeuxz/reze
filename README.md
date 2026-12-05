@@ -119,6 +119,10 @@ scripts/           launcher, dev runner, shortcuts
 docs/              architecture, plan, decisions, research, dev log
 ```
 
+## Licence
+
+Copyright 2026 ardeuxz. Licensed under the [Apache License, Version 2.0](LICENSE).
+
 ## Licences of major dependencies
 
 FFmpeg/x264 are GPL and are called as an external program, never bundled. yt-dlp is Unlicense. faster-whisper,
